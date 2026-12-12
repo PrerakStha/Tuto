@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
-import { homePathFor } from "./ProtectedRoute.jsx";
+import { homePathFor } from "./ProtectedRoutes.jsx";
 
 export default function Navbar() {
   const { user, logout } = useAuth();

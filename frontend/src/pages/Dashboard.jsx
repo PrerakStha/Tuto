@@ -1,4 +1,4 @@
-import Navbar from "../components/Navbar.jsx";
+import Navbar from "../components/NavBar.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
 export default function Dashboard({ title }) {

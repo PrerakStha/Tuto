@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import Navbar from "../components/Navbar.jsx";
+import Navbar from "../components/NavBar.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
-import { homePathFor } from "../components/ProtectedRoute.jsx";
+import { homePathFor } from "../components/ProtectedRoutes.jsx";
 
 export default function LandingPage() {
   const { user } = useAuth();

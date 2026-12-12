@@ -3,7 +3,7 @@ import LandingPage from "./pages/LandingPage.jsx";
 import TermsPage from "./pages/TermsPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
-import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import ProtectedRoutes from "./components/ProtectedRoutes.jsx";
 
 export default function App() {
   return (
@@ -15,25 +15,25 @@ export default function App() {
       <Route
         path="/dashboard"
         element={
-          <ProtectedRoute roles={["student"]}>
+          <ProtectedRoutes roles={["student"]}>
             <Dashboard title="Student Dashboard" />
-          </ProtectedRoute>
+          </ProtectedRoutes>
         }
       />
       <Route
         path="/tutor/dashboard"
         element={
-          <ProtectedRoute roles={["tutor"]}>
+          <ProtectedRoutes roles={["tutor"]}>
             <Dashboard title="Tutor Dashboard" />
-          </ProtectedRoute>
+          </ProtectedRoutes>
         }
       />
       <Route
         path="/admin/dashboard"
         element={
-          <ProtectedRoute roles={["admin"]}>
+          <ProtectedRoutes roles={["admin"]}>
             <Dashboard title="Admin Dashboard" />
-          </ProtectedRoute>
+          </ProtectedRoutes>
         }
       />
 
