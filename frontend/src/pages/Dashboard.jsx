@@ -1,49 +1,17 @@
-import Navbar from "../components/NavBar.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import ProfileCard from "../components/dashboard/ProfileCard.jsx";
+import DashboardActions from "../components/dashboard/DashboardActions.jsx";
 
-export default function Dashboard({ title }) {
+export default function DashboardPage({ title }) {
   const { user } = useAuth();
 
-  const createdAt = new Date(user.createdAt);
-  const createdDate = createdAt.toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-  const createdTime = createdAt.toLocaleTimeString(undefined, {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
   return (
-    <>
-      <Navbar />
+    <div className="dashboard">
+      <h1>{title}</h1>
+      <p className="muted">Welcome back, {user.name}</p>
 
-      <main className="dashboard">
-        <h1>{title}</h1>
-        <p className="muted">Welcome back, {user.name}</p>
-
-        <div className="profile-card">
-          <div className="profile-row">
-            <span className="label">Name</span>
-            <span>{user.name}</span>
-          </div>
-          <div className="profile-row">
-            <span className="label">Email</span>
-            <span>{user.email}</span>
-          </div>
-          <div className="profile-row">
-            <span className="label">Role</span>
-            <span className="badge">{user.role}</span>
-          </div>
-          <div className="profile-row">
-            <span className="label">Account created</span>
-            <span>
-              {createdDate} at {createdTime}
-            </span>
-          </div>
-        </div>
-      </main>
-    </>
+      <ProfileCard user={user} />
+      <DashboardActions role={user.role} />
+    </div>
   );
 }

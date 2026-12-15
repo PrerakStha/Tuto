@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import { isValidEmail, isStrongPassword } from "../utils/validators.js";
 
 function signToken(user) {
   return jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, {
@@ -13,7 +14,7 @@ function publicUser(user) {
     name: user.name,
     email: user.email,
     role: user.role,
-    createdAt: user.createdAt
+    createdAt: user.createdAt,
   };
 }
 
@@ -27,13 +28,28 @@ export async function registerUser(req, res) {
         .json({ message: "Name, email and password are required" });
     }
 
-    if (password.length < 8) {
+    if (
+      typeof name !== "string" ||
+      name.trim().length < 2 ||
+      name.trim().length > 50
+    ) {
       return res
         .status(400)
-        .json({ message: "Password must be at least 8 characters" });
+        .json({ message: "Name must be between 2 and 50 characters" });
     }
 
-    
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ message: "Enter a valid email address" });
+    }
+
+    if (!isStrongPassword(password)) {
+      return res.status(400).json({
+        message:
+          "Password must be at least 8 characters and include a letter and a number",
+      });
+    }
+
+    // admins can't self-register
     if (role && !["student", "tutor"].includes(role)) {
       return res.status(400).json({ message: "Role must be student or tutor" });
     }
@@ -44,7 +60,7 @@ export async function registerUser(req, res) {
     }
 
     const user = await User.create({
-      name,
+      name: name.trim(),
       email,
       password,
       role: role || "student",
@@ -65,6 +81,12 @@ export async function loginUser(req, res) {
       return res
         .status(400)
         .json({ message: "Email and password are required" });
+    }
+
+    if (typeof email !== "string" || typeof password !== "string") {
+      return res
+        .status(400)
+        .json({ message: "Email and password must be text" });
     }
 
     const user = await User.findOne({ email: email.toLowerCase() }).select(

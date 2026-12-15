@@ -1,0 +1,35 @@
+export default function ProfileCard({ user }) {
+  const createdAt = new Date(user.createdAt);
+  const createdDate = createdAt.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  const createdTime = createdAt.toLocaleTimeString(undefined, {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  return (
+    <div className="profile-card">
+      <div className="profile-row">
+        <span className="label">Name</span>
+        <span>{user.name}</span>
+      </div>
+      <div className="profile-row">
+        <span className="label">Email</span>
+        <span>{user.email}</span>
+      </div>
+      <div className="profile-row">
+        <span className="label">Role</span>
+        <span className="badge">{user.role}</span>
+      </div>
+      <div className="profile-row">
+        <span className="label">Account created</span>
+        <span>
+          {createdDate} at {createdTime}
+        </span>
+      </div>
+    </div>
+  );
+}

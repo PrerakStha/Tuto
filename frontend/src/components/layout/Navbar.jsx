@@ -1,9 +1,16 @@
 import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext.jsx";
-import { homePathFor } from "./ProtectedRoutes.jsx";
+import { useAuth } from "../../context/AuthContext.jsx";
+import { homePathFor } from "../../utils/roleHelpers.js";
+
+const roleLinks = {
+  student: { to: "/slots", label: "Browse slots" },
+  tutor: { to: "/tutor/availability", label: "My availability" },
+  admin: { to: "/admin/slots", label: "All slots" },
+};
 
 export default function Navbar() {
   const { user, logout } = useAuth();
+  const extraLink = user ? roleLinks[user.role] : null;
 
   return (
     <nav className="navbar">
@@ -16,6 +23,7 @@ export default function Navbar() {
         {user ? (
           <>
             <Link to={homePathFor(user.role)}>Dashboard</Link>
+            {extraLink && <Link to={extraLink.to}>{extraLink.label}</Link>}
             <button className="nav-btn" onClick={logout}>
               Log out
             </button>
