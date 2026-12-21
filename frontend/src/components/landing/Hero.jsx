@@ -23,9 +23,14 @@ export default function Hero() {
             Go to dashboard
           </Link>
         ) : (
-          <Link to="/login" className="btn-primary">
-            Get started
-          </Link>
+          <>
+            <Link to="/register" className="btn-primary">
+              Get started
+            </Link>
+            <Link to="/login" className="btn-outline-link">
+              Sign in
+            </Link>
+          </>
         )}
       </div>
     </section>
