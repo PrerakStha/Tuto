@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 
-
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -18,6 +17,7 @@ const userSchema = new mongoose.Schema(
       enum: ["student", "tutor", "admin"],
       default: "student",
     },
+    avatar: { type: String, default: "" }, // e.g. /uploads/avatars/123.jpg
     isActive: { type: Boolean, default: true }, // admin can suspend users
   },
   { timestamps: { createdAt: true, updatedAt: false } },
