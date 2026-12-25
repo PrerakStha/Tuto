@@ -1,11 +1,20 @@
 import express from "express";
-import { registerUser, loginUser, getMe } from "../controllers/authController.js";
-import { protect } from "../middleware/authMiddleware.js";
+import {
+  registerUser,
+  loginUser,
+  getMe,
+  updateProfile,
+  removeAvatar,
+} from "../controllers/authController.js";
+import { protect, authorize } from "../middleware/authMiddleware.js";
+import { uploadAvatar } from "../middleware/uploadMiddleware.js";
 
 const router = express.Router();
 
-router.post("/register", registerUser);
+router.post("/register", uploadAvatar, registerUser);
 router.post("/login", loginUser);
 router.get("/me", protect, getMe);
+router.put("/profile", protect, uploadAvatar, updateProfile);
+router.delete("/avatar", protect, authorize("admin"), removeAvatar);
 
 export default router;
