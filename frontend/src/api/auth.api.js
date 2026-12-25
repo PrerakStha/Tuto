@@ -1,16 +1,28 @@
-import api from './axios';
+import api from "./axios.js";
 
-export async function registerUser(userData) {
-    const response = await api.post('/auth/register', userData);
-    return response.data;
+// register and updateProfile receive a FormData object (text fields + the image file)
+
+export async function registerRequest(formData) {
+  const res = await api.post("/auth/register", formData);
+  return res.data;
 }
 
-export async function loginUser(userData) {
-    const response = await api.post('/auth/login', userData);
-    return response.data;
+export async function loginRequest(data) {
+  const res = await api.post("/auth/login", data);
+  return res.data;
 }
 
-export async function getMe() {
-    const response = await api.get('/auth/me');
-    return response.data;
+export async function getMeRequest() {
+  const res = await api.get("/auth/me");
+  return res.data;
+}
+
+export async function updateProfileRequest(formData) {
+  const res = await api.put("/auth/profile", formData);
+  return res.data;
+}
+
+export async function removeAvatarRequest() {
+  const res = await api.delete("/auth/avatar");
+  return res.data;
 }
