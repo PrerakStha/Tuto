@@ -2,6 +2,19 @@ import { todayString } from "./dateHelpers.js";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const AVATAR_MAX_BYTES = 2 * 1024 * 1024; // 2 MB
+
+// returns an error message, or "" when the file is fine
+export function validateAvatarFile(file, { required = true } = {}) {
+  if (!file) return required ? "Profile picture is required" : "";
+  if (!AVATAR_TYPES.includes(file.type)) {
+    return "Only JPG, PNG or WebP images are allowed";
+  }
+  if (file.size > AVATAR_MAX_BYTES) return "Image must be under 2 MB";
+  return "";
+}
+
 export function validateLogin({ email, password }) {
   const errors = {};
 
@@ -19,8 +32,12 @@ export function validateRegister({
   password,
   confirmPassword,
   agreed,
+  avatar,
 }) {
   const errors = {};
+
+  const avatarError = validateAvatarFile(avatar);
+  if (avatarError) errors.avatar = avatarError;
 
   if (!name.trim()) errors.name = "Full name is required";
   else if (name.trim().length < 2 || name.trim().length > 50)
@@ -40,6 +57,20 @@ export function validateRegister({
     errors.confirmPassword = "Passwords do not match";
 
   if (!agreed) errors.agreed = "You must accept the Terms and Conditions";
+
+  return errors;
+}
+
+// the picture is optional here: users already have one
+export function validateProfile({ name, avatar }) {
+  const errors = {};
+
+  if (!name.trim()) errors.name = "Full name is required";
+  else if (name.trim().length < 2 || name.trim().length > 50)
+    errors.name = "Name must be between 2 and 50 characters";
+
+  const avatarError = validateAvatarFile(avatar, { required: false });
+  if (avatarError) errors.avatar = avatarError;
 
   return errors;
 }
