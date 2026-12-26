@@ -203,6 +203,15 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 .form-field input:disabled { background: #f4f6f8; color: #6b7480; cursor: not-allowed; }
 
+/* delete account */
+.danger-zone { margin-top: 2rem; padding: 1.3rem; border: 1px solid #f0c9c4; border-radius: 10px; background: #fff8f7; }
+.danger-zone h2 { margin: 0 0 0.3rem; font-size: 1.1rem; color: var(--danger); }
+.btn-danger {
+  padding: 0.55rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem;
+  background: var(--danger); color: #fff; border: 1px solid var(--danger);
+}
+.form-actions { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+
 @media (max-width: 800px) {
   .auth-left { display: none; }
   .navbar { flex-direction: column; gap: 0.8rem; }
