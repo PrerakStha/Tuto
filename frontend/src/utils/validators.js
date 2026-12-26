@@ -88,3 +88,29 @@ export function validateSlot({ date, startTime, endTime }) {
 
   return errors;
 }
+
+// admin "create user": the picture is only optional for admins
+export function validateCreateUser({ name, email, password, role, avatar }) {
+  const errors = {};
+
+  if (!name.trim()) errors.name = "Full name is required";
+  else if (name.trim().length < 2 || name.trim().length > 50)
+    errors.name = "Name must be between 2 and 50 characters";
+
+  if (!email.trim()) errors.email = "Email is required";
+  else if (!EMAIL_REGEX.test(email)) errors.email = "Enter a valid email address";
+
+  if (!password) errors.password = "Password is required";
+  else if (password.length < 8)
+    errors.password = "Password must be at least 8 characters";
+  else if (!/[A-Za-z]/.test(password) || !/\d/.test(password))
+    errors.password = "Password must include a letter and a number";
+
+  if (!["student", "tutor", "admin"].includes(role))
+    errors.role = "Choose a role";
+
+  const avatarError = validateAvatarFile(avatar, { required: role !== "admin" });
+  if (avatarError) errors.avatar = avatarError;
+
+  return errors;
+}
