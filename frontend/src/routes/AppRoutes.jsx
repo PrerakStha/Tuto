@@ -10,6 +10,7 @@ import BrowseSlotsPage from "../pages/BrowseSlotsPage.jsx";
 import TutorAvailabilityPage from "../pages/TutorAvailabilityPage.jsx";
 import AdminSlotsPage from "../pages/AdminSlotsPage.jsx";
 import ProfilePage from "../pages/ProfilePage.jsx";
+import AdminUsersPage from "../pages/AdminUsersPage.jsx";
 
 export default function AppRoutes() {
   return (
@@ -50,6 +51,7 @@ export default function AppRoutes() {
             element={<DashboardPage title="Admin Dashboard" />}
           />
           <Route path="/admin/slots" element={<AdminSlotsPage />} />
+          <Route path="/admin/users" element={<AdminUsersPage />} />
         </Route>
       </Route>
 
