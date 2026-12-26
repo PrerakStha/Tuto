@@ -4,14 +4,17 @@ import { homePathFor } from "../../utils/roleHelpers.js";
 import Avatar from "../common/Avatar.jsx";
 
 const roleLinks = {
-  student: { to: "/slots", label: "Browse slots" },
-  tutor: { to: "/tutor/availability", label: "My availability" },
-  admin: { to: "/admin/slots", label: "All slots" },
+  student: [{ to: "/slots", label: "Browse slots" }],
+  tutor: [{ to: "/tutor/availability", label: "My availability" }],
+  admin: [
+    { to: "/admin/slots", label: "All slots" },
+    { to: "/admin/users", label: "Users" },
+  ],
 };
 
 export default function Navbar() {
   const { user, logout } = useAuth();
-  const extraLink = user ? roleLinks[user.role] : null;
+  const extraLinks = user ? roleLinks[user.role] || [] : [];
 
   return (
     <nav className="navbar">
@@ -24,7 +27,11 @@ export default function Navbar() {
         {user ? (
           <>
             <Link to={homePathFor(user.role)}>Dashboard</Link>
-            {extraLink && <Link to={extraLink.to}>{extraLink.label}</Link>}
+            {extraLinks.map((link) => (
+              <Link key={link.to} to={link.to}>
+                {link.label}
+              </Link>
+            ))}
             <Link to="/profile" className="nav-profile">
               <Avatar src={user.avatar} name={user.name} size={32} />
               <span>{user.name.split(" ")[0]}</span>
