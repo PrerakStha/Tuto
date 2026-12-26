@@ -5,7 +5,6 @@ import {
   getMeRequest,
   updateProfileRequest,
   removeAvatarRequest,
-  removeAvatarRequest,
   deleteAccountRequest,
 } from "../api/auth.api.js";
 
