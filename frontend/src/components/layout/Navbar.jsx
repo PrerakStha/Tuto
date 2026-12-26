@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { homePathFor } from "../../utils/roleHelpers.js";
+import Avatar from "../common/Avatar.jsx";
 
 const roleLinks = {
   student: { to: "/slots", label: "Browse slots" },
@@ -24,6 +25,10 @@ export default function Navbar() {
           <>
             <Link to={homePathFor(user.role)}>Dashboard</Link>
             {extraLink && <Link to={extraLink.to}>{extraLink.label}</Link>}
+            <Link to="/profile" className="nav-profile">
+              <Avatar src={user.avatar} name={user.name} size={32} />
+              <span>{user.name.split(" ")[0]}</span>
+            </Link>
             <button className="nav-btn" onClick={logout}>
               Log out
             </button>
