@@ -9,6 +9,7 @@ import DashboardPage from "../pages/DashboardPage.jsx";
 import BrowseSlotsPage from "../pages/BrowseSlotsPage.jsx";
 import TutorAvailabilityPage from "../pages/TutorAvailabilityPage.jsx";
 import AdminSlotsPage from "../pages/AdminSlotsPage.jsx";
+import ProfilePage from "../pages/ProfilePage.jsx";
 
 export default function AppRoutes() {
   return (
@@ -19,6 +20,10 @@ export default function AppRoutes() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/terms" element={<TermsPage />} />
+        {/* any logged-in user */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/profile" element={<ProfilePage />} />
+        </Route>
 
         <Route element={<ProtectedRoute roles={["student"]} />}>
           <Route
