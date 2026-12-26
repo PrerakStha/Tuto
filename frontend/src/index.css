@@ -212,6 +212,47 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 .form-actions { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
 
+/* admin users page */
+.page-wide { max-width: 1200px; }
+.page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.page-header h1 { margin: 0 0 0.2rem; }
+.pill.off { background: #fdecea; color: var(--danger); }
+
+.user-filters { display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem; }
+.user-filters input, .user-filters select {
+  padding: 0.65rem 0.8rem; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 0.92rem; font-family: inherit; background: #fff;
+}
+.user-filters input { flex: 1 1 240px; }
+
+.user-cell { display: flex; align-items: center; gap: 0.8rem; }
+.user-cell strong { display: block; }
+.user-email { display: block; font-size: 0.85rem; color: #6b7480; word-break: break-all; }
+.you-tag {
+  margin-left: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 999px;
+  background: var(--teal-light); color: var(--teal); font-size: 0.7rem; font-weight: 600;
+}
+.role-select { padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; background: #fff; }
+
+.create-user { margin-top: 1.5rem; padding: 1.3rem; border: 1px solid var(--border); border-radius: 10px; }
+.create-user h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+.create-user-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 1rem; }
+.select {
+  width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 0.95rem; font-family: inherit; background: #fff;
+}
+
+/* on phones each user becomes a card instead of a table row */
+@media (max-width: 760px) {
+  .users-table thead { display: none; }
+  .users-table, .users-table tbody, .users-table tr, .users-table td { display: block; width: 100%; }
+  .users-table tr { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 1rem; padding: 0.4rem 0; }
+  .users-table td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: none; padding: 0.5rem 1rem; }
+  .users-table td::before { content: attr(data-label); color: #6b7480; font-size: 0.8rem; }
+  .users-table td[data-label="User"]::before { display: none; }
+  .users-table td.row-actions { justify-content: flex-end; }
+}
+
 @media (max-width: 800px) {
   .auth-left { display: none; }
   .navbar { flex-direction: column; gap: 0.8rem; }
