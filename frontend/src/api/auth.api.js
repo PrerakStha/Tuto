@@ -26,3 +26,8 @@ export async function removeAvatarRequest() {
   const res = await api.delete("/auth/avatar");
   return res.data;
 }
+
+export async function deleteAccountRequest(password) {
+  const res = await api.delete("/auth/account", { data: { password } });
+  return res.data;
+}
