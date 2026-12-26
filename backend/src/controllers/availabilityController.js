@@ -76,7 +76,7 @@ export async function getSlots(req, res) {
     }
 
     const slots = await Availability.find(filter)
-      .populate("tutor", "name")
+      .populate("tutor", "name avatar") 
       .sort({ date: 1, startTime: 1 });
 
     res.json(slots);

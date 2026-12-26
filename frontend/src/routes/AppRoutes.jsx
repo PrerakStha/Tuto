@@ -13,15 +13,13 @@ import AdminSlotsPage from "../pages/AdminSlotsPage.jsx";
 export default function AppRoutes() {
   return (
     <Routes>
-   
-      <Route path="/login" element={<AuthPage />} />
+      <Route path="/login" element={<AuthPage mode="login" />} />
+      <Route path="/register" element={<AuthPage mode="register" />} />
 
       <Route element={<MainLayout />}>
-
         <Route path="/" element={<LandingPage />} />
         <Route path="/terms" element={<TermsPage />} />
 
-    
         <Route element={<ProtectedRoute roles={["student"]} />}>
           <Route
             path="/dashboard"
@@ -29,7 +27,6 @@ export default function AppRoutes() {
           />
           <Route path="/slots" element={<BrowseSlotsPage />} />
         </Route>
-
 
         <Route element={<ProtectedRoute roles={["tutor"]} />}>
           <Route
@@ -42,7 +39,6 @@ export default function AppRoutes() {
           />
         </Route>
 
-    
         <Route element={<ProtectedRoute roles={["admin"]} />}>
           <Route
             path="/admin/dashboard"
