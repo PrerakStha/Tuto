@@ -7,6 +7,7 @@ import {
   deleteLocalFile,
   deleteStoredFile,
 } from "../utils/fileHelpers.js";
+import Availability from "../models/Availability.js";
 
 function signToken(user) {
   return jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, {
@@ -133,6 +134,42 @@ export async function removeAvatar(req, res) {
     deleteStoredFile(oldAvatar);
 
     res.json({ user: publicUser(req.user) });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error" });
+  }
+}
+
+// DELETE /api/auth/account  (body: { password }) - users delete their own account
+export async function deleteAccount(req, res) {
+  try {
+    const { password } = req.body;
+
+    if (!password || typeof password !== "string") {
+      return res
+        .status(400)
+        .json({ message: "Enter your password to delete your account" });
+    }
+
+    // the last admin could lock everyone out, so admins are managed elsewhere
+    if (req.user.role === "admin") {
+      return res
+        .status(403)
+        .json({ message: "Admin accounts cannot be deleted here" });
+    }
+
+    // req.user has no password loaded, so fetch it
+    const user = await User.findById(req.user._id).select("+password");
+    if (!(await user.comparePassword(password))) {
+      return res.status(400).json({ message: "Password is incorrect" });
+    }
+
+    // remove what belongs to this user
+    await Availability.deleteMany({ tutor: user._id });
+    deleteStoredFile(user.avatar);
+    await user.deleteOne();
+
+    res.json({ message: "Your account has been deleted" });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Server error" });
