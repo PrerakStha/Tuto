@@ -5,6 +5,8 @@ import {
   getMeRequest,
   updateProfileRequest,
   removeAvatarRequest,
+  removeAvatarRequest,
+  deleteAccountRequest,
 } from "../api/auth.api.js";
 
 const AuthContext = createContext(null);
@@ -54,6 +56,12 @@ export function AuthProvider({ children }) {
     return data.user;
   }
 
+    async function deleteAccount(password) {
+    await deleteAccountRequest(password);
+    localStorage.removeItem("token");
+    setUser(null);
+  }
+
   function logout() {
     localStorage.removeItem("token");
     setUser(null);
@@ -68,6 +76,7 @@ export function AuthProvider({ children }) {
         register,
         updateProfile,
         removeAvatar,
+        deleteAccount,
         logout,
       }}
     >
