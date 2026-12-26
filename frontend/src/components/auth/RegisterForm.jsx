@@ -10,7 +10,7 @@ export default function RegisterForm() {
   const { register } = useAuth();
   const navigate = useNavigate();
 
-  const [role, setRole] = useStates("student");
+  const [role, setRole] = useState("student");
   const [form, setForm] = useState({
     name: "",
     email: "",
